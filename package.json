@@ -1,0 +1,62 @@
+{
+	"name": "rosewood-theme",
+	"displayName": "Rosewood Theme",
+	"description": "A woodsy color theme with touches of fireside amber and deep spruce shadow, built on one semantic role structure for syntax highlighting.",
+	"version": "0.0.1",
+	"publisher": "ksalesin",
+	"license": "MIT",
+	"icon": "images/icon.png",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ksalesin/rosewood-theme.git"
+	},
+	"engines": {
+		"vscode": "^1.70.0"
+	},
+	"categories": ["Themes"],
+	"contributes": {
+		"themes": [
+			{
+				"label": "Rosewood",
+				"uiTheme": "vs-dark",
+				"path": "./themes/rosewood-color-theme.json"
+			},
+			{
+				"label": "Spruce",
+				"uiTheme": "vs-dark",
+				"path": "./themes/spruce-color-theme.json"
+			},
+			{
+				"label": "Mahogany",
+				"uiTheme": "vs-dark",
+				"path": "./themes/mahogany-color-theme.json"
+			},
+			{
+				"label": "Aspen",
+				"uiTheme": "vs",
+				"path": "./themes/aspen-color-theme.json"
+			},
+			{
+				"label": "Birch",
+				"uiTheme": "vs",
+				"path": "./themes/birch-color-theme.json"
+			},
+			{
+				"label": "Maple",
+				"uiTheme": "vs",
+				"path": "./themes/maple-color-theme.json"
+			}
+		]
+	},
+	"scripts": {
+		"build": "pinecone && prettier --write themes",
+		"watch": "pinecone --watch",
+		"preview": "serve -l 5500 ."
+	},
+	"devDependencies": {
+		"pinecone-cli": "^4.0.1",
+		"prettier": "^3.3.0",
+		"serve": "^14.2.0"
+	}
+}
