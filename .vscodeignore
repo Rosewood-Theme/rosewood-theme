@@ -5,9 +5,11 @@ preview/**
 
 ## Editor/OS cruft.
 .claude/**
+.vscode/**
 .DS_Store
 CLAUDE.md
 .gitignore
+.vscodeignore
 
 ## npm bookkeeping — devDependencies aren't needed at runtime.
 node_modules/**
