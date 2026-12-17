@@ -1,33 +1,21 @@
 # Rosewood Theme
 
-*A woodsy color theme with touches of fireside amber and deep spruce shadow, built on one semantic role structure for syntax highlighting.*
+*A color theme built on one semantic role structure for syntax highlighting, with touches of woodsmoke, fireside amber, and spruce shadow.*
 
-A personal VS Code color theme, built with [Pinecone](https://github.com/mvllow/pinecone), consisting of a small family of original palettes mapped onto one shared role structure.
-
-## Why I Designed This Color Theme
-
-I have never found a code color theme that I have been 100% happy with.
-
-The main design flaws I see commonly are:
-
-- **Over-highlighting**: most themes assign several unique, bright colors (4+) to unique syntactic categories—when everything is highlighted, effectively nothing is. The effect is further exaggerated when bold and/or italicized fonts are also sprinkled in. See e.g. [Nikita Prokopov's essay](https://tonsky.me/blog/syntax-highlighting/).
-- **Under-highlighting**: there are some monochromatic or extremely desaturated color themes—when nothing appears highlighted, the code is difficult to skim.
-- **Un-harmonious color choices**: colors that seem to have been picked at random on a color wheel.
-
-I wanted to create a code theme that makes the code **highly legible, skimmable,** and **nice to look at.**
+A VS Code color theme, built with [Pinecone](https://github.com/mvllow/pinecone), consisting of a small family of original palettes mapped onto one shared role structure.
 
 This theme uses **sparse strong color to highlight what is actually meaningful**: 
 - function definitions, function calls, class names, and constants are highlighted;
 - variables, attributes, and parameters are white-ish (the equivalent of plain text); 
 - code keywords, code "punctuation," and comments recede visually.
 
-In particular, major consideration was given to grouping "like" syntax together into color families:
-- function definitions and function calls are a distinct (vivid) color family
-- constants and literals, including strings, are a distinct (vivid) color family
-- class names, decorators, and `this`/`self` references are a distinct (muted) color family
-- code keywords and code "punctuation" are a distinct (muted) color family
-- variables, attributes, and parameters are a distinct (neutral, light) color family
-- UI background, line numbers, and comments are a distinct (neutral, dark) color family
+In particular, major consideration was given to **grouping "like" syntax together into color families**:
+- `function` family (vivid) — function names and calls; also the primary UI accent
+- `class` family (vivid) — class/type names; also the secondary UI accent
+- `keyword` family (muted) — language keywords and code "punctuation"
+- `constant` family (muted) — numbers, strings, booleans, enum values
+- `variable` family (neutral) - variables, attributes, and parameters
+- `comments` family (neutral) - comments and line numbers; also the UI background
 
 ## Variants
 
@@ -48,6 +36,18 @@ In particular, major consideration was given to grouping "like" syntax together 
 
 **Maple**
 ![Maple variant](screenshots/maple.png)
+
+## Why I Designed This Color Theme
+
+I have never found a code color theme that I have been 100% happy with.
+
+The main design flaws I see commonly are:
+
+- **Over-highlighting**: most themes assign several unique, bright colors to unique syntactic categories—when everything is highlighted, effectively nothing is. The effect is further exaggerated when bold and/or italicized fonts are also sprinkled in.
+- **Under-highlighting**: there are some monochromatic or extremely desaturated color themes—while these can look elegant, the code becomes difficult to skim.
+- **Un-harmonious color choices**: colors that seem to have been picked at random on a color wheel.
+
+I wanted to create a code theme that makes the code **highly legible, skimmable,** and **nice to look at.**
 
 ## Color Roles
 
