@@ -2,11 +2,17 @@
 
 *A color theme built on one semantic role structure for syntax highlighting, with touches of woodsmoke, fireside amber, and spruce shadow.*
 
-A VS Code color theme, built with [Pinecone](https://github.com/mvllow/pinecone), consisting of a small family of original palettes mapped onto one shared role structure.
+A small family of 6 original color palettes — three dark (Rosewood, Spruce, Mahogany), three light (Aspen, Birch, Maple) — all mapped onto one shared 14-role structure, so every variant is built the same way and reasons about contrast and emphasis the same way.
 
-This theme uses **sparse strong color to highlight what is actually meaningful**: 
+This repo is the **head repo**: the canonical palette, the design rationale, and a guide for porting it to any editor. It doesn't contain a buildable extension itself — each editor gets its own repo:
+
+- **VS Code** — [rosewood-theme-vscode](https://github.com/Rosewood-Theme/rosewood-theme-vscode) ([Marketplace](https://marketplace.visualstudio.com/items?itemName=rosewood-theme.rosewood-theme))
+- JetBrains — not yet ported
+- Sublime Text — not yet ported
+
+This theme uses **sparse strong color to highlight what is actually meaningful**:
 - function definitions, function calls, class names, and constants are highlighted;
-- variables, attributes, and parameters are white-ish (the equivalent of plain text); 
+- variables, attributes, and parameters are white-ish (the equivalent of plain text);
 - code keywords, code "punctuation," and comments recede visually.
 
 In particular, major consideration was given to **grouping "like" syntax together into color families**:
@@ -73,17 +79,21 @@ Every variant fills in the same 14 roles, split into three groups:
 - `highlightMed` — active text selection, hover states
 - `highlightHigh` — stronger emphasis (search match borders, bracket match)
 
-A handful of derived tints — lighter/darker variations used for things like `this`/`self` or function parameters — are computed from these 14 roles in `pinecone.config.js` rather than being independent values.
+A handful of derived tints — lighter/darker variations used for things like `this`/`self` or function parameters — are computed from these 14 roles rather than being independent values. See [PALETTE.md](PALETTE.md) for the raw hex values for every role in every variant.
 
-## Developing
+## Porting to another editor
 
-```sh
-npm run build    # generate all theme JSON files from pinecone.config.js
-npm run watch    # rebuild automatically on save
-npm run preview  # serve the live preview tool at localhost:5500/preview/
-```
+A port needs to do three things:
 
-`pinecone.config.js` holds the palette (hex values per role per variant) and semantic aliases. `themes/_pinecone-color-theme.json` is the single shared template — every `tokenColors`/`colors` rule lives here once and applies to every variant automatically. `preview/` is a standalone browser tool (Shiki-based) for checking real rendered output across all three sample languages before touching the actual theme in VS Code.
+1. **Define the 14 roles** for each variant you want to support, starting from [PALETTE.md](PALETTE.md). You don't need all 6 variants to start — even one dark and one light variant is a complete, usable port.
+2. **Map each role onto the target editor's own theme schema.** The mapping that matters most: `function`/`class` are the two accent colors (and usually double as the editor's own UI accent, e.g. for buttons or active-tab indicators); `keyword`/`constant` are muted secondary accents; `variable`/`text`/`subtle`/`muted` form the neutral text ramp; `highlightLow`/`Med`/`High` are background-only, for current-line, selection, and stronger emphasis respectively, in that order of intensity.
+3. **Re-check contrast for your target surface**, don't just copy hex values blindly. A role's contrast was tuned against *this* project's exact `base`/`surface` values (see [PALETTE.md](PALETTE.md)'s contrast note) — if your target editor composites text over a different background, re-verify WCAG contrast (aim for 4.5:1 on the 5 semantic code roles) rather than assuming the hex alone is enough.
+
+If you're building a from-scratch port (rather than a config-driven one like the VS Code port's [Pinecone](https://github.com/mvllow/pinecone) template), keep the same instinct: one shared role structure, filled in per-variant, rather than hand-tuning each variant's syntax rules independently — that's what keeps the variants feeling like one family instead of six unrelated themes.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Acknowledgements
 

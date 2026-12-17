@@ -1,14 +1,6 @@
-node_modules/
-
 .DS_Store
-
-.vscode/
 
 CLAUDE.md
 
-preview/
-
 # local permission grants — machine-specific, not meant to be shared
 .claude/settings.local.json
-
-*.vsix
