@@ -15,13 +15,7 @@ This theme uses **sparse strong color to highlight what is actually meaningful**
 - variables, attributes, and parameters are white-ish (the equivalent of plain text);
 - code keywords, code "punctuation," and comments recede visually.
 
-In particular, major consideration was given to **grouping "like" syntax together into color families**:
-- `function` family (vivid) — function names and calls; also the primary UI accent
-- `class` family (vivid) — class/type names; also the secondary UI accent
-- `keyword` family (muted) — language keywords and code "punctuation"
-- `constant` family (muted) — numbers, strings, booleans, enum values
-- `variable` family (neutral) - variables, attributes, and parameters
-- `comments` family (neutral) - comments and line numbers; also the UI background
+See **Color Roles** below for more details.
 
 ## Variants
 
@@ -50,7 +44,7 @@ I have never found a code color theme that I have been 100% happy with.
 The main design flaws I see commonly are:
 
 - **Over-highlighting**: most themes assign several unique, bright colors to unique syntactic categories—when everything is highlighted, effectively nothing is. The effect is further exaggerated when bold and/or italicized fonts are also sprinkled in.
-- **Under-highlighting**: there are some monochromatic or extremely desaturated color themes—while these can look elegant, the code becomes difficult to skim.
+- **Under-highlighting**: there are some monochromatic or extremely desaturated color themes—while these can look elegant, the code then becomes like a long text passage, difficult to skim.
 - **Un-harmonious color choices**: colors that seem to have been picked at random on a color wheel.
 
 I wanted to create a code theme that makes the code **highly legible, skimmable,** and **nice to look at.**
@@ -90,6 +84,30 @@ A port needs to do three things:
 3. **Re-check contrast for your target surface**, don't just copy hex values blindly. A role's contrast was tuned against *this* project's exact `base`/`surface` values (see [PALETTE.md](PALETTE.md)'s contrast note) — if your target editor composites text over a different background, re-verify WCAG contrast (aim for 4.5:1 on the 5 semantic code roles) rather than assuming the hex alone is enough.
 
 If you're building a from-scratch port (rather than a config-driven one like the VS Code port's [Pinecone](https://github.com/mvllow/pinecone) template), keep the same instinct: one shared role structure, filled in per-variant, rather than hand-tuning each variant's syntax rules independently — that's what keeps the variants feeling like one family instead of six unrelated themes.
+
+## Generating a theme
+
+`pinecone.config.js` here is the single copy of the palette — editor repos don't have their own. It drives [Pinecone](https://github.com/mvllow/pinecone), a generic `$variable`-substitution engine: give it a JSON template written in your target editor's own schema, and it fills in every `$role` placeholder per variant.
+
+```sh
+npm install
+npm run build    # regenerate rosewood-theme-vscode's theme JSON (expects it checked out as a sibling directory)
+npm run watch    # rebuild automatically on save
+```
+
+For a new venue, point Pinecone at that venue's own template and output directory instead:
+
+```sh
+PINECONE_TEMPLATE=../rosewood-theme-jetbrains/path/to/template.json \
+PINECONE_OUTPUT=../rosewood-theme-jetbrains/path/to/output \
+npm run build
+```
+
+`npm run preview` serves the Shiki-based live preview tool at `localhost:5500/preview/` — a quick way to sanity-check a palette change without opening an editor. It reads the VS Code port's generated theme JSON through a symlink (gitignored, so recreate it after a fresh clone, assuming `rosewood-theme-vscode` is checked out as a sibling directory):
+
+```sh
+ln -s ../../rosewood-theme-vscode/themes preview/themes-vscode
+```
 
 ## License
 
