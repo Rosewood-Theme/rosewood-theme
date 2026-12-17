@@ -1,6 +1,17 @@
-# Rosewood Theme
+<p align="center">
+  <img src="images/rosewood-theme-icon.png" width="80" />
+  <h2 align="center">Rosewood Theme</h2>
+</p>
 
-*A color theme built on one semantic role structure for syntax highlighting, with touches of woodsmoke, fireside amber, and spruce shadow.*
+<p align="center">A color theme built on one semantic role structure for syntax highlighting, with touches of woodsmoke, fireside amber, and spruce shadow.</p>
+
+<p align="center">
+  <a href="#variants">Variants</a>
+  ·
+  <a href="#porting-to-another-editor">Porting Guide</a>
+  ·
+  <a href="PALETTE.md">Palette</a>
+</p>
 
 A small family of 6 original color palettes — three dark (Rosewood, Spruce, Mahogany), three light (Aspen, Birch, Maple) — all mapped onto one shared 14-role structure, so every variant is built the same way and reasons about contrast and emphasis the same way.
 
@@ -12,7 +23,7 @@ This repo is the **head repo**: the canonical palette, the design rationale, and
 
 This theme uses **sparse strong color to highlight what is actually meaningful**:
 - function definitions, function calls, class names, and constants are highlighted;
-- variables, attributes, and parameters are white-ish (the equivalent of plain text);
+- variables, attributes, and parameters are neutral (the equivalent of plain text);
 - code keywords, code "punctuation," and comments recede visually.
 
 See **Color Roles** below for more details.
