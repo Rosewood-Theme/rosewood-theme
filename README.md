@@ -84,13 +84,16 @@ A handful of derived tints — lighter/darker variations used for things like `t
 
 ## Porting to another editor
 
-A port needs to do three things:
+A port maps the palette that already exists in [`pinecone.config.js`](pinecone.config.js) (hex reference: [PALETTE.md](PALETTE.md)) onto a new editor's own theme format — it's a translation, not a redesign. Porting doesn't involve picking any new colors or inventing new variants; every role in every variant keeps the exact hex value this repo already defines.
 
-1. **Define the 14 roles** for each variant you want to support, starting from [PALETTE.md](PALETTE.md). You don't need all 6 variants to start — even one dark and one light variant is a complete, usable port.
-2. **Map each role onto the target editor's own theme schema.** The mapping that matters most: `function`/`class` are the two accent colors (and usually double as the editor's own UI accent, e.g. for buttons or active-tab indicators); `keyword`/`constant` are muted secondary accents; `variable`/`text`/`subtle`/`muted` form the neutral text ramp; `highlightLow`/`Med`/`High` are background-only, for current-line, selection, and stronger emphasis respectively, in that order of intensity.
-3. **Re-check contrast for your target surface**, don't just copy hex values blindly. A role's contrast was tuned against *this* project's exact `base`/`surface` values (see [PALETTE.md](PALETTE.md)'s contrast note) — if your target editor composites text over a different background, re-verify WCAG contrast (aim for 4.5:1 on the 5 semantic code roles) rather than assuming the hex alone is enough.
+A port needs to do two things:
 
-If you're building a from-scratch port (rather than a config-driven one like the VS Code port's [Pinecone](https://github.com/mvllow/pinecone) template), keep the same instinct: one shared role structure, filled in per-variant, rather than hand-tuning each variant's syntax rules independently — that's what keeps the variants feeling like one family instead of six unrelated themes.
+1. **Map each of the 14 existing roles onto the target editor's own theme schema**, reusing the canonical hex values as-is. The mapping that matters most: `function`/`class` are the two accent colors (and usually double as the editor's own UI accent, e.g. for buttons or active-tab indicators); `keyword`/`constant` are muted secondary accents; `variable`/`text`/`subtle`/`muted` form the neutral text ramp; `highlightLow`/`Med`/`High` are background-only, for current-line, selection, and stronger emphasis respectively, in that order of intensity.
+2. **Re-check contrast for your target surface**, don't just copy hex values blindly. A role's contrast was tuned against *this* project's exact `base`/`surface` values (see [PALETTE.md](PALETTE.md)'s contrast note) — if your target editor composites text over a different background, re-verify WCAG contrast (aim for 4.5:1 on the 5 semantic code roles) rather than assuming the hex alone is enough.
+
+A port doesn't need to cover all 6 variants in one go — porting just one dark and one light variant, with their existing hex values, is already a complete, usable contribution.
+
+The preferred route is config-driven, via [Pinecone](https://github.com/mvllow/pinecone): write a JSON template in your target editor's own schema and point `pinecone.config.js` at it (see **Generating a theme** below) — the existing palette substitutes in automatically, no manual color picking involved. If your target editor's format can't be templated that way, a from-scratch port is fine, but keep the same instinct: reuse the same 14 role values exactly, rather than hand-tuning anything — that's what keeps every port feeling like the same theme, not a reinterpretation of it.
 
 ## Generating a theme
 
