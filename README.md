@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rosewoodtheme.com/" style="margin-right:12px"><img src="images/chips/website.png" /></a><a href="#variants" style="margin-right:12px"><img src="images/chips/variants.png" /></a><a href="#porting-to-another-editor" style="margin-right:12px"><img src="images/chips/porting-guide.png" /></a><a href="PALETTE.md"><img src="images/chips/palette.png" /></a>
+  <a href="https://rosewoodtheme.com/" style="margin-right:12px"><img src="images/chips/website.png" width="78" height="22" /></a><a href="#variants" style="margin-right:12px"><img src="images/chips/variants.png" width="86" height="22" /></a><a href="#porting-to-another-editor" style="margin-right:12px"><img src="images/chips/porting-guide.png" width="122" height="22" /></a><a href="PALETTE.md"><img src="images/chips/palette.png" width="78" height="22" /></a>
 </p>
 
 <p align="center"><em>A color theme built on one semantic role structure for syntax highlighting, with touches of woodsmoke, fireside amber, and spruce shadow.</em></p>
