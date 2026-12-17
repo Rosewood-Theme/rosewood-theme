@@ -1,10 +1,10 @@
 <h2 align="center">
-  <img src="images/rosewood-theme-icon.png" width="80" /><br/>
+  <img src="images/rosewood-theme-icon.png" width="80" /><br/><br/>
   Rosewood Theme
 </h2>
 
 <p align="center">
-  <a href="https://rosewoodtheme.com/"><img src="images/chips/website.png" width="99" height="28" /></a>&nbsp;&nbsp;<a href="#variants"><img src="images/chips/variants.png" width="108" height="28" /></a>&nbsp;&nbsp;<a href="#porting-to-another-editor"><img src="images/chips/porting-guide.png" width="153" height="28" /></a>&nbsp;&nbsp;<a href="PALETTE.md"><img src="images/chips/palette.png" width="99" height="28" /></a>
+  <a href="https://rosewoodtheme.com/"><img src="images/chips/website.png" width="86" height="24" /></a>&nbsp;&nbsp;<a href="#variants"><img src="images/chips/variants.png" width="93" height="24" /></a>&nbsp;&nbsp;<a href="#porting-to-another-editor"><img src="images/chips/porting-guide.png" width="132" height="24" /></a>&nbsp;&nbsp;<a href="PALETTE.md"><img src="images/chips/palette.png" width="86" height="24" /></a>
 </p>
 
 <p align="center"><em>A color theme built on one semantic role structure for syntax highlighting, with touches of woodsmoke, fireside amber, and spruce shadow.</em></p>
