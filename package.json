@@ -6,6 +6,7 @@
 		"build": "pinecone && prettier --write ../rosewood-theme-vscode/themes",
 		"watch": "pinecone --watch",
 		"build:jetbrains": "node scripts/build-jetbrains.mjs",
+		"build:sublime": "node scripts/build-sublime.mjs",
 		"preview": "serve -l 5500 .",
 		"sync-assets": "mkdir -p ../rosewood-theme-vscode/images ../rosewood-theme-vscode/screenshots && cp images/rosewood-theme-icon.png ../rosewood-theme-vscode/images/ && cp screenshots/*.png ../rosewood-theme-vscode/screenshots/"
 	},
