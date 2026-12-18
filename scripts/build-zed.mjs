@@ -54,7 +54,7 @@ const solidify = (value, baseHex) => {
 }
 
 const THEME_DIR = '../rosewood-theme-zed/themes'
-const TEMPLATE_FILE = '_pinecone-zed-theme-template.json'
+const TEMPLATE_PATH = '../rosewood-theme-zed/theme-template/_pinecone-zed-theme-template.json'
 
 // Each pair shares a hue family (see pinecone.config.js's own comments on
 // aspen/birch/maple reusing their dark counterpart's hues) and becomes one
@@ -89,8 +89,7 @@ const resolveToken = (role, variantKey) => {
 	return value
 }
 
-const templatePath = path.join(THEME_DIR, TEMPLATE_FILE)
-const templateText = stripJsonComments(readFileSync(templatePath, 'utf8'))
+const templateText = stripJsonComments(readFileSync(TEMPLATE_PATH, 'utf8'))
 
 const variantKeys = process.env.ZED_FAMILIES ? process.env.ZED_FAMILIES.split(',') : PAIRS.map((p) => p.file)
 const pairs = PAIRS.filter((p) => variantKeys.includes(p.file))
@@ -103,7 +102,7 @@ for (const { file, family, dark, light } of pairs) {
 		const substituted = templateText.replace(/"\$([\w/]+)"/g, (match, role) => `"${resolveToken(role, variantKey)}"`)
 
 		const leftover = substituted.match(/"\$[\w/]+"/)
-		if (leftover) throw new Error(`Unsubstituted placeholder ${leftover[0]} for variant ${variantKey} in ${TEMPLATE_FILE}`)
+		if (leftover) throw new Error(`Unsubstituted placeholder ${leftover[0]} for variant ${variantKey} in ${TEMPLATE_PATH}`)
 
 		const { style } = JSON.parse(substituted)
 
