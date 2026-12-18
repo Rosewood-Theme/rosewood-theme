@@ -5,6 +5,7 @@
 	"scripts": {
 		"build": "pinecone && prettier --write ../rosewood-theme-vscode/themes",
 		"watch": "pinecone --watch",
+		"build:jetbrains": "node scripts/build-jetbrains.mjs",
 		"preview": "serve -l 5500 .",
 		"sync-assets": "mkdir -p ../rosewood-theme-vscode/images ../rosewood-theme-vscode/screenshots && cp images/rosewood-theme-icon.png ../rosewood-theme-vscode/images/ && cp screenshots/*.png ../rosewood-theme-vscode/screenshots/"
 	},
