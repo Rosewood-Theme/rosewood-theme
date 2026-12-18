@@ -25,7 +25,7 @@ import { colorish, defineConfig } from 'pinecone-cli'
 //   as the dark variants' own `text`.
 const palette = {
 	base: {
-		rosewood: '#120604',
+		rosewood: '#120405',
 		spruce: '#040d0c',
 		mahogany: '#120604',
 		// Pink-toned instead of maple's rust-brown (hue only; same
@@ -35,7 +35,9 @@ const palette = {
 		maple: '#fbf9f9',
 	},
 	surface: {
-		rosewood: '#501a0d',
+		// Rosier and darker than the rest of this family — a deep wine-red
+		// rather than straight rust-brown, short of reading as purple.
+		rosewood: '#43090f',
 		spruce: '#11322f',
 		mahogany: '#33170f',
 		aspen: '#f4f1f2',
@@ -43,7 +45,7 @@ const palette = {
 		maple: '#f4f1f1',
 	},
 	overlay: {
-		rosewood: '#652515',
+		rosewood: '#65151d',
 		spruce: '#1d504c',
 		mahogany: '#914330',
 		aspen: '#e3dde0',
@@ -142,7 +144,7 @@ const palette = {
 	// highlightLow/Med/High are background-only — low to high emphasis
 	// (current line, text selection, stronger emphasis like search matches).
 	highlightLow: {
-		rosewood: '#2b110b',
+		rosewood: '#2b0b0e',
 		spruce: '#143431',
 		mahogany: '#2b110b',
 		aspen: '#f3edef',
@@ -150,7 +152,7 @@ const palette = {
 		maple: '#f3eeed',
 	},
 	highlightMed: {
-		rosewood: '#6f2f20',
+		rosewood: '#6f2028',
 		spruce: '#28534f',
 		mahogany: '#512e24',
 		aspen: '#e6d5dc',
@@ -158,7 +160,7 @@ const palette = {
 		maple: '#e6d7d5',
 	},
 	highlightHigh: {
-		rosewood: '#914330',
+		rosewood: '#91303a',
 		spruce: '#396a66',
 		mahogany: '#694035',
 		aspen: '#d9b5c4',
@@ -265,7 +267,7 @@ const semantic = {
 	// Lighter, lower-saturation tint of $surface — used for the terminal's
 	// cyan slot, as a quiet neutral rather than another bold accent.
 	surfaceLight: {
-		rosewood: '#c59387',
+		rosewood: '#c5878d',
 		spruce: '#6aafa9',
 		mahogany: '#c59387',
 		aspen: '#d0c8c8',

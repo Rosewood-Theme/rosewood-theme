@@ -15,9 +15,9 @@ just something in the same spirit.
 
 | Role | Rosewood | Spruce | Mahogany |
 |---|---|---|---|
-| `base` | `#120604` | `#040d0c` | `#120604` |
-| `surface` | `#501a0d` | `#11322f` | `#33170f` |
-| `overlay` | `#652515` | `#1d504c` | `#914330` |
+| `base` | `#120405` | `#040d0c` | `#120604` |
+| `surface` | `#43090f` | `#11322f` | `#33170f` |
+| `overlay` | `#65151d` | `#1d504c` | `#914330` |
 | `muted` | `#9f6c60` | `#568f8b` | `#9f6c60` |
 | `subtle` | `#aa867e` | `#759e9b` | `#aa867e` |
 | `text` | `#fbeee3` | `#fbeee3` | `#fbeee3` |
@@ -26,9 +26,9 @@ just something in the same spirit.
 | `keyword` | `#9b813b` | `#2bcabd` | `#d66c5c` |
 | `class` | `#f99b86` | `#c4fff7` | `#b4e2cc` |
 | `function` | `#fdc9fc` | `#ff9c24` | `#70a472` |
-| `highlightLow` | `#2b110b` | `#143431` | `#2b110b` |
-| `highlightMed` | `#6f2f20` | `#28534f` | `#512e24` |
-| `highlightHigh` | `#914330` | `#396a66` | `#694035` |
+| `highlightLow` | `#2b0b0e` | `#143431` | `#2b110b` |
+| `highlightMed` | `#6f2028` | `#28534f` | `#512e24` |
+| `highlightHigh` | `#91303a` | `#396a66` | `#694035` |
 
 ## Light variants
 
