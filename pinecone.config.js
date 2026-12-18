@@ -253,26 +253,6 @@ const classLight = {
 	maple: '#437c75', // same as Birch's own classLight tint
 }
 
-// JetBrains' node-icon badges (class/interface circles) draw the glyph
-// in the same undiluted color as the circle's ring, auto-lightened for
-// the circle's own interior fill — a role that's already a soft pastel
-// for the editor doesn't leave enough room between the two to stay
-// legible. These stand in for $function/$class in that one spot only,
-// keeping the same hue but pulled to a more moderate lightness/saturation;
-// most variants' own $function/$class already have enough room and pass
-// through unchanged.
-const functionIcon = {
-	...palette.function,
-	rosewood: '#d742d4',
-}
-
-const classIcon = {
-	...palette.class,
-	rosewood: '#d75d42',
-	spruce: '#2dd2bc',
-	mahogany: '#2dd283',
-}
-
 // ---------------------------------------------------------------------------
 // Semantic aliases used by the template (accent/status colors, shadows, etc).
 // Repoint these to change what "primary"/"secondary" mean without touching
@@ -292,8 +272,6 @@ const semantic = {
 	transparent: '#0000',
 
 	classLight, // `this`/`self`
-	functionIcon, // JetBrains node-icon badges only
-	classIcon, // JetBrains node-icon badges only
 	parameter, // function parameters
 
 	// Darker, opaque (non-translucent) tint of $keyword, for code
