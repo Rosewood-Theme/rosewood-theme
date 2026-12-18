@@ -26,6 +26,15 @@ const resolveColor = (role, variantKey) => {
 	return value.replace(/^#/, '')
 }
 
+// Matches the VS Code port's package.json theme labels: every variant but
+// Rosewood itself gets a "Rosewood " prefix, and every variant gets a
+// "Dark · "/"Light · " prefix on top of that, for picker grouping.
+const displayName = (variantKey, variant) => {
+	const ideName = variantKey === 'rosewood' ? variant.name : `Rosewood ${variant.name}`
+	const typeLabel = variant.type === 'dark' ? 'Dark' : 'Light'
+	return `${typeLabel} · ${ideName}`
+}
+
 for (const { file, suffix } of TEMPLATES) {
 	const templatePath = path.join(THEME_DIR, file)
 	const template = readFileSync(templatePath, 'utf8')
@@ -35,7 +44,7 @@ for (const { file, suffix } of TEMPLATES) {
 		const variant = config.variants[variantKey]
 		if (!variant) throw new Error(`Unknown variant: ${variantKey}`)
 
-		let output = template.replaceAll('$variantName', variant.name)
+		let output = template.replaceAll('$variantName', variant.name).replaceAll('$displayName', displayName(variantKey, variant))
 		if (isJson) output = output.replace('$isDark', String(variant.type === 'dark'))
 
 		output = output.replace(/"\$([\w/]+)"/g, (match, role) => {
