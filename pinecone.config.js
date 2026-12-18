@@ -257,13 +257,13 @@ const classLight = {
 // auto-lightened fill from whichever color a port assigns them, then draw
 // the glyph on top in that same undiluted color — a role that's already a
 // soft pastel for the editor doesn't leave enough room between the two to
-// stay legible. These stand in for $function/$class in that one spot only,
+// stay legible. $classIcon stands in for $class in that one spot only,
 // keeping the same hue but pulled to a more moderate lightness/saturation;
 // most variants' own $function/$class already have enough room and pass
-// through unchanged.
+// through unchanged. Rosewood's $function keeps its own identity here
+// rather than a stand-in, even with the same tradeoff.
 const functionIcon = {
 	...palette.function,
-	rosewood: '#d742d4',
 }
 
 const classIcon = {
