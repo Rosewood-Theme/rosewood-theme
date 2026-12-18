@@ -47,7 +47,11 @@ for (const { file, suffix } of TEMPLATES) {
 		// "Default" (the stock scheme's own parent) leans light — a dark
 		// variant parenting from it falls back to light colors for any
 		// attribute we haven't overridden ourselves, instead of a dark one.
-		const parentScheme = variant.type === 'dark' ? 'Darcula' : 'IntelliJ Light'
+		// Light variants stay on "Default" itself: "IntelliJ Light" is the
+		// bundled scheme's own display name but isn't reliably resolvable
+		// as a parent_scheme reference across IDE builds (confirmed by a
+		// real InvalidDataException naming it on load), while "Default" is.
+		const parentScheme = variant.type === 'dark' ? 'Darcula' : 'Default'
 
 		let output = template
 			.replaceAll('$variantName', variant.name)
