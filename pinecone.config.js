@@ -205,30 +205,30 @@ const withOpacityVariants = (roles) => {
 	return result
 }
 
-// Lighter tint of $function — function parameters read as a quieter
-// variant of the role they belong to, rather than a tint of $text.
+// Quieter variant of $function, for function parameters, rather than a
+// tint of $text. In the dark variants this lightens toward $text; in the
+// light variants $text is dark, so this darkens toward it instead.
 const parameter = {
 	rosewood: '#fce6fc',
 	spruce: '#fad09e',
 	mahogany: '#9dbf9d',
-	aspen: '#ab89c2', // same blue-violet hue as $function
-	birch: '#d47b11',
-	maple: '#519054',
+	aspen: '#3e417e', // same blue-violet hue as $function
+	birch: '#5e4411',
+	maple: '#194c32',
 }
 
-// Lighter tint of $class, for `this`/`self` — reads as "an instance of
+// Quieter variant of $class, for `this`/`self` — reads as "an instance of
 // this class" rather than a tint of $function or $text. General
 // property/method-receiver variables (e.g. `node` in `node.value`) use
-// plain $text instead (see the template).
+// plain $text instead (see the template). Lightens toward $text in the
+// dark variants; darkens toward it in the light variants, same as $parameter.
 const classLight = {
 	rosewood: '#f9d5cd',
 	spruce: '#e2f3eb',
 	mahogany: '#e2f3eb',
-	// Same hue as $class, lower saturation, raised lightness — reads as a
-	// lighter, softer tint of the rosy brick-red $class.
-	aspen: '#ae5866',
-	birch: '#437c75',
-	maple: '#437c75', // same as Birch's own classLight tint
+	aspen: '#692e33',
+	birch: '#193a31',
+	maple: '#193a31', // same as Birch's own classLight tint
 }
 
 // ---------------------------------------------------------------------------
