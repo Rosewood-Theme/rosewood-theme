@@ -44,7 +44,15 @@ for (const { file, suffix } of TEMPLATES) {
 		const variant = config.variants[variantKey]
 		if (!variant) throw new Error(`Unknown variant: ${variantKey}`)
 
-		let output = template.replaceAll('$variantName', variant.name).replaceAll('$displayName', displayName(variantKey, variant))
+		// "Default" (the stock scheme's own parent) leans light — a dark
+		// variant parenting from it falls back to light colors for any
+		// attribute we haven't overridden ourselves, instead of a dark one.
+		const parentScheme = variant.type === 'dark' ? 'Darcula' : 'IntelliJ Light'
+
+		let output = template
+			.replaceAll('$variantName', variant.name)
+			.replaceAll('$displayName', displayName(variantKey, variant))
+			.replaceAll('$parentScheme', parentScheme)
 		if (isJson) output = output.replace('$isDark', String(variant.type === 'dark'))
 
 		output = output.replace(/"\$([\w/]+)"/g, (match, role) => {
