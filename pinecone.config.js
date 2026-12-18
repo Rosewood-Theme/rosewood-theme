@@ -21,8 +21,8 @@ import { colorish, defineConfig } from 'pinecone-cli'
 //   separated in hue from each other and from the background.
 // - A few values are intentionally identical across variants for a
 //   cohesive family feel.
-// - In the light variants, `text` (and its darker tint `textDark`) share
-//   one hue across all three, same as the dark variants' own `text`.
+// - In the light variants, `text` shares one hue across all three, same
+//   as the dark variants' own `text`.
 const palette = {
 	base: {
 		rosewood: '#120604',
@@ -203,39 +203,15 @@ const withOpacityVariants = (roles) => {
 	return result
 }
 
-// Lighter tint of $function — basis for function parameters in variants
-// where parameters track $function instead of $text (see `parameter`
-// below).
-const functionLight = {
+// Lighter tint of $function — function parameters read as a quieter
+// variant of the role they belong to, rather than a tint of $text.
+const parameter = {
 	rosewood: '#fce6fc',
 	spruce: '#fad09e',
 	mahogany: '#9dbf9d',
 	aspen: '#ab89c2', // same blue-violet hue as $function
 	birch: '#d47b11',
 	maple: '#519054',
-}
-
-// Slightly darker tint of $text — basis for function parameters in
-// variants where parameters track $text instead of $function.
-const textDark = {
-	rosewood: '#e1ccc7',
-	spruce: '#fdd1af',
-	mahogany: '#fdd1af',
-	aspen: '#584c42',
-	birch: '#584c42',
-	maple: '#584c42',
-}
-
-// Function parameters: rosewood tracks $function (via functionLight);
-// every other variant tracks $text (via textDark) instead, so parameters
-// read as a quiet variation of plain text.
-const parameter = {
-	...functionLight,
-	spruce: textDark.spruce,
-	mahogany: textDark.mahogany,
-	aspen: textDark.aspen,
-	birch: textDark.birch,
-	maple: textDark.maple,
 }
 
 // Lighter tint of $class, for `this`/`self` — reads as "an instance of
