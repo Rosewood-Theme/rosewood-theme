@@ -15,7 +15,7 @@ just something in the same spirit.
 
 | Role | Rosewood | Spruce | Mahogany |
 |---|---|---|---|
-| `base` | `#120405` | `#040d0c` | `#120604` |
+| `base` | `#1b0608` | `#051210` | `#160805` |
 | `surface` | `#43090f` | `#11322f` | `#33170f` |
 | `overlay` | `#65151d` | `#1d504c` | `#914330` |
 | `muted` | `#9f6c60` | `#568f8b` | `#9f6c60` |

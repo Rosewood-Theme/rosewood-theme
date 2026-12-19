@@ -25,9 +25,11 @@ import { colorish, defineConfig } from 'pinecone-cli'
 //   as the dark variants' own `text`.
 const palette = {
 	base: {
-		rosewood: '#120405',
-		spruce: '#040d0c',
-		mahogany: '#120604',
+		// Kept a notch off true black so the jump to $text doesn't read
+		// as harsh.
+		rosewood: '#1b0608',
+		spruce: '#051210',
+		mahogany: '#160805',
 		// Pink-toned instead of maple's rust-brown (hue only; same
 		// saturation/lightness).
 		aspen: '#fbf9fa',
